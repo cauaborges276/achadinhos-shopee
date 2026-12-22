@@ -33,11 +33,19 @@ jobs:
           echo "Output dir: $OUT"
           cp "$OUT/_shell.html" "$OUT/404.html" || true
           test -f "$OUT/index.html" || cp "$OUT/_shell.html" "$OUT/index.html"
-          # As fotos dos produtos sao assets do Lovable com URL relativa
-          # /__l5e/... (so existe no dominio do Lovable). No Pages, aponta
-          # para o host absoluto do preview do projeto para carregarem.
-          grep -rl '/__l5e/' "$OUT" | xargs -r sed -i 's|/__l5e/|https://id-preview--f20ec6d5-e0f2-4ade-bd84-79bef136ccca.lovable.app/__l5e/|g'
-          grep -rho 'https://id-preview--[^"]*\.webp' "$OUT" | head -5 || true
+          # As fotos sao assets do Lovable (/__l5e/... nos .asset.json), que
+          # so existem no dominio do Lovable. Baixa cada foto para dentro da
+          # saida do Pages e reescreve as URLs para o subdiretorio do site,
+          # para carregarem sem depender do Lovable.
+          LOVABLE_HOST="https://id-preview--f20ec6d5-e0f2-4ade-bd84-79bef136ccca.lovable.app"
+          for f in src/assets/products/*.asset.json; do
+            url=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['url'])" "$f")
+            mkdir -p "$OUT$(dirname "$url")"
+            curl -fsSL "$LOVABLE_HOST$url" -o "$OUT$url"
+            ls -l "$OUT$url"
+          done
+          grep -rl '/__l5e/' "$OUT" --include='*.js' --include='*.html' | xargs -r sed -i 's|/__l5e/|/achadinhos-shopee/__l5e/|g'
+          grep -rho '/achadinhos-shopee/__l5e/[^"]*\.webp' "$OUT" | head -5 || true
           echo "OUT=$OUT" >> $GITHUB_ENV
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
