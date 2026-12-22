@@ -27,13 +27,17 @@ jobs:
         run: bun run build
       - name: Prepare Pages output
         run: |
-          ls -la dist/client
-          cp dist/client/_shell.html dist/client/404.html || true
-          test -f dist/client/index.html || cp dist/client/_shell.html dist/client/index.html
+          ls -la
+          find . -maxdepth 4 -name "_shell.html" -o -maxdepth 4 -name "index.html" | grep -v node_modules | head -20
+          OUT=$(dirname $(find . -name "_shell.html" -not -path "*/node_modules/*" | head -1))
+          echo "Output dir: $OUT"
+          cp "$OUT/_shell.html" "$OUT/404.html" || true
+          test -f "$OUT/index.html" || cp "$OUT/_shell.html" "$OUT/index.html"
+          echo "OUT=$OUT" >> $GITHUB_ENV
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: ${{ env.OUT }}
   deploy:
     needs: build
     runs-on: ubuntu-latest
