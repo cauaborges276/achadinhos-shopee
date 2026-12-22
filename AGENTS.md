@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Estrutura do projeto
+
+- Manter o catálogo em `src/data/products.ts`, as regras de filtragem em `src/lib/catalog.ts` e os componentes visuais em `src/components/`; assim o proprietário edita os produtos sem tocar na interface.
+- Fotos do catálogo usam ponteiros `.asset.json` em `src/assets/products/` para manter as imagens no CDN e fora do controle de versão binário.
