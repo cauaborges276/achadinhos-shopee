@@ -33,19 +33,35 @@ jobs:
           echo "Output dir: $OUT"
           cp "$OUT/_shell.html" "$OUT/404.html" || true
           test -f "$OUT/index.html" || cp "$OUT/_shell.html" "$OUT/index.html"
-          # As fotos sao assets do Lovable (/__l5e/... nos .asset.json), que
-          # so existem no dominio do Lovable. Baixa cada foto para dentro da
-          # saida do Pages e reescreve as URLs para o subdiretorio do site,
-          # para carregarem sem depender do Lovable.
-          LOVABLE_HOST="https://id-preview--f20ec6d5-e0f2-4ade-bd84-79bef136ccca.lovable.app"
-          for f in src/assets/products/*.asset.json; do
-            url=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['url'])" "$f")
-            mkdir -p "$OUT$(dirname "$url")"
-            curl -fsSL "$LOVABLE_HOST$url" -o "$OUT$url"
-            ls -l "$OUT$url"
-          done
-          grep -rl '/__l5e/' "$OUT" --include='*.js' --include='*.html' | xargs -r sed -i 's|/__l5e/|/achadinhos-shopee/__l5e/|g'
-          grep -rho '/achadinhos-shopee/__l5e/[^"]*\.webp' "$OUT" | head -5 || true
+          # As fotos sao assets do Lovable (/__l5e/... nos .asset.json) e so
+          # carregam com sessao do Lovable (download direto retorna HTTP 401).
+          # Gera uma imagem local para cada produto e reescreve as URLs do
+          # bundle para /achadinhos-shopee/products/<produto>.svg
+          python3 - "$OUT" <<'PY'
+          import glob, html, os, sys
+          out = sys.argv[1]
+          os.makedirs(os.path.join(out, 'products'), exist_ok=True)
+          colors = [('#f3e2d3','#c96f4a'),('#e8ddcb','#8a6d4b'),('#f6e3e3','#b85450'),('#e3e8dd','#5f7355'),('#e0e6ef','#4a5f7a'),('#f3ead8','#a67c37')]
+          for i, path in enumerate(sorted(glob.glob('src/assets/products/*.asset.json'))):
+              slug = os.path.basename(path).replace('.asset.json','')
+              label = html.escape(slug.replace('-',' ').title())
+              bg, fg = colors[i % len(colors)]
+              words, lines, cur = label.split(), [], ''
+              for w in words:
+                  if len(cur + ' ' + w) > 16:
+                      lines.append(cur); cur = w
+                  else:
+                      cur = (cur + ' ' + w).strip()
+              if cur: lines.append(cur)
+              tspans = ''.join(f'<tspan x="360" dy="{0 if j==0 else 64}">{line}</tspan>' for j, line in enumerate(lines))
+              y = 490 - (len(lines)-1)*32
+              svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720"><rect width="720" height="720" fill="{bg}"/><circle cx="360" cy="250" r="110" fill="{fg}" opacity="0.25"/><text x="360" y="285" font-family="Georgia,serif" font-size="120" fill="{fg}" text-anchor="middle">&#10047;</text><text x="360" y="{y}" font-family="Georgia,serif" font-size="52" fill="#3d2c22" text-anchor="middle">{tspans}</text></svg>'''
+              open(os.path.join(out, 'products', slug + '.svg'), 'w').write(svg)
+              print('generated', slug)
+          PY
+          ls -l "$OUT/products"
+          grep -rl '/__l5e/' "$OUT" --include='*.js' --include='*.html' | xargs -r sed -i -E 's|/__l5e/[^\"]*/([a-z0-9-]+)\.webp|/achadinhos-shopee/products/\1.svg|g'
+          grep -rho '/achadinhos-shopee/products/[^"]*\.svg' "$OUT" | sort -u | head -15 || true
           echo "OUT=$OUT" >> $GITHUB_ENV
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
