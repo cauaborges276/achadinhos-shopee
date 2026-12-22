@@ -79,10 +79,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Achadinhos de Moda" },
-      { name: "description", content: "Os produtos mais vendidos, selecionados pra você." },
-      { property: "og:title", content: "Achadinhos de Moda" },
-      { property: "og:description", content: "Os produtos mais vendidos, selecionados pra você." },
+      { title: "Achadinhos Shopee" },
+      {
+        name: "description",
+        content: "Achadinhos e produtos mais vendidos, selecionados pra você.",
+      },
+      { property: "og:title", content: "Achadinhos Shopee" },
+      {
+        property: "og:description",
+        content: "Achadinhos e produtos mais vendidos, selecionados pra você.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
