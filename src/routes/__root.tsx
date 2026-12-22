@@ -79,10 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Achadinhos do Cauã" },
+      { title: "Achadinhos de Moda" },
       { name: "description", content: "Os produtos mais vendidos, selecionados pra você." },
-      { name: "author", content: "Cauã Martins Borges" },
-      { property: "og:title", content: "Achadinhos do Cauã" },
+      { property: "og:title", content: "Achadinhos de Moda" },
       { property: "og:description", content: "Os produtos mais vendidos, selecionados pra você." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

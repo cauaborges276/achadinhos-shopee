@@ -18,7 +18,7 @@ export function StoreHeader() {
           </div>
           <div className="min-w-0">
             <h1 className="font-display text-[2rem] font-bold leading-none tracking-[-0.035em] text-foreground sm:text-5xl">
-              Achadinhos <span className="text-primary">do Cauã</span>
+              Achadinhos <span className="text-primary">de Moda</span>
             </h1>
           </div>
         </div>

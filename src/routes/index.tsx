@@ -16,17 +16,16 @@ export const Route = createFileRoute("/")({
   validateSearch: buscaSchema,
   head: () => ({
     meta: [
-      { title: "Achadinhos do Cauã | Moda selecionada pra você" },
+      { title: "Achadinhos de Moda | Os produtos mais vendidos" },
       {
         name: "description",
         content:
-          "Descubra os produtos de moda mais vendidos, selecionados pelo Cauã. Encontre seu favorito e veja direto na Shopee.",
+          "Descubra os produtos de moda mais vendidos, selecionados pra você. Encontre seu favorito e veja direto na Shopee.",
       },
-      { property: "og:title", content: "Achadinhos do Cauã | Moda selecionada pra você" },
+      { property: "og:title", content: "Achadinhos de Moda | Os produtos mais vendidos" },
       {
         property: "og:description",
-        content:
-          "Os produtos mais vendidos, selecionados pra você. Confira os achadinhos de moda do Cauã.",
+        content: "Os produtos mais vendidos, selecionados pra você. Confira os achadinhos de moda.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -178,7 +177,7 @@ function Index() {
       <footer className="border-t border-primary/10 bg-warm">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 py-8 text-center sm:px-8">
           <p className="font-display text-xl font-bold text-foreground">
-            Achadinhos <span className="text-primary">do Cauã</span>
+            Achadinhos <span className="text-primary">de Moda</span>
           </p>
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             Este site contém links de afiliado. Ao comprar por eles, você ajuda o criador sem pagar
