@@ -65,7 +65,7 @@ jobs:
           out = sys.argv[1]
           for path in glob.glob(out + '/**/*.js', recursive=True) + glob.glob(out + '/**/*.html', recursive=True):
               s = open(path, encoding='utf-8', errors='ignore').read()
-              s2, n = re.subn(r'(["\'])/__l5e/[^"\']*/([a-z0-9-]+)\.webp\1', r'\1/achadinhos-shopee/products/\2.svg\1', s)
+              s2, n = re.subn(r'/__l5e/(?:[A-Za-z0-9._-]+/)+([a-z0-9-]+)\.webp', r'/achadinhos-shopee/products/\1.svg', s)
               if n:
                   open(path, 'w', encoding='utf-8').write(s2)
                   print(path, n)
