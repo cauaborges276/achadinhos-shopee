@@ -1,13 +1,3 @@
-import biquiniTerracota from "@/assets/products/biquini-terracota.asset.json";
-import bolsaCorrente from "@/assets/products/bolsa-corrente.asset.json";
-import calcaPantalona from "@/assets/products/calca-pantalona.asset.json";
-import conjuntoAlfaiataria from "@/assets/products/conjunto-alfaiataria.asset.json";
-import conjuntoFitness from "@/assets/products/conjunto-fitness.asset.json";
-import croppedHalter from "@/assets/products/cropped-halter.asset.json";
-import kitCuecaBoxer from "@/assets/products/kit-cueca-boxer.asset.json";
-import vestidoCaneladoMidi from "@/assets/products/vestido-canelado-midi.asset.json";
-import vestidoPlusSize from "@/assets/products/vestido-plus-size.asset.json";
-
 export const categorias = [
   "Todos",
   "Feminino",
@@ -36,7 +26,8 @@ export interface Produto {
  * - preco e precoAntigo usam ponto para os centavos: 89.90 = R$ 89,90.
  * - Para tirar o desconto, apague a linha precoAntigo.
  * - vendidos é um número: 12700 aparece como "12,7 mil vendidos".
- * - Os links abaixo são os links de afiliado reais de cada produto.
+ * - foto é a URL direta da foto principal do anúncio na Shopee.
+ * - link é o link de afiliado real de cada produto.
  */
 export const produtos: readonly Produto[] = [
   {
@@ -45,7 +36,7 @@ export const produtos: readonly Produto[] = [
     preco: 54.94,
     avaliacao: 4.8,
     vendidos: 5000,
-    foto: vestidoCaneladoMidi.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-820mb-mq2a2dr4mbk0d5",
     link: "https://s.shopee.com.br/9fNSenqjeP",
   },
   {
@@ -54,7 +45,7 @@ export const produtos: readonly Produto[] = [
     preco: 79.9,
     avaliacao: 4.8,
     vendidos: 40000,
-    foto: conjuntoAlfaiataria.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mh6lnpjrx2x137",
     link: "https://s.shopee.com.br/1W1kvoQAFT",
   },
   {
@@ -63,7 +54,7 @@ export const produtos: readonly Produto[] = [
     preco: 39.9,
     avaliacao: 4.9,
     vendidos: 50000,
-    foto: biquiniTerracota.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-md0tojbgqb5t2a",
     link: "https://s.shopee.com.br/4LLwJ2F2iB",
   },
   {
@@ -72,7 +63,7 @@ export const produtos: readonly Produto[] = [
     preco: 39.9,
     avaliacao: 4.8,
     vendidos: 5000,
-    foto: croppedHalter.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-820ly-mrklwegrgq9x5d",
     link: "https://s.shopee.com.br/3VmpJWiD3L",
   },
   {
@@ -81,7 +72,7 @@ export const produtos: readonly Produto[] = [
     preco: 69.9,
     avaliacao: 4.8,
     vendidos: 70000,
-    foto: calcaPantalona.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m7tz7imdb29uf2",
     link: "https://s.shopee.com.br/7VIy4toVZD",
   },
   {
@@ -90,7 +81,7 @@ export const produtos: readonly Produto[] = [
     preco: 69.29,
     avaliacao: 4.9,
     vendidos: 9000,
-    foto: bolsaCorrente.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-820lp-mstpal90d8g683",
     link: "https://s.shopee.com.br/907lrfqqi6",
   },
   {
@@ -99,7 +90,7 @@ export const produtos: readonly Produto[] = [
     preco: 72.99,
     avaliacao: 4.9,
     vendidos: 3000,
-    foto: vestidoPlusSize.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-820mb-moua1xebw1s6c6",
     link: "https://s.shopee.com.br/30qYifMQil",
   },
   {
@@ -108,7 +99,7 @@ export const produtos: readonly Produto[] = [
     preco: 69.99,
     avaliacao: 4.9,
     vendidos: 2000,
-    foto: conjuntoFitness.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-820lf-mtsdfy218r294f",
     link: "https://s.shopee.com.br/qm48hlwSZ",
   },
   {
@@ -117,7 +108,7 @@ export const produtos: readonly Produto[] = [
     preco: 69.9,
     avaliacao: 4.8,
     vendidos: 60000,
-    foto: kitCuecaBoxer.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m6ppwq7siog783",
     link: "https://s.shopee.com.br/LpnXnnVgn",
   },
   {
@@ -126,7 +117,7 @@ export const produtos: readonly Produto[] = [
     preco: 113.4,
     avaliacao: 5.0,
     vendidos: 10000,
-    foto: conjuntoFitness.url,
+    foto: "https://down-br.img.susercontent.com/file/br-11134207-820lz-mu9absqxz9j43f",
     link: "https://s.shopee.com.br/2VuI81HXEN",
   },
 ];
