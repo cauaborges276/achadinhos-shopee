@@ -60,7 +60,16 @@ jobs:
               print('generated', slug)
           PY
           ls -l "$OUT/products"
-          grep -rl '/__l5e/' "$OUT" --include='*.js' --include='*.html' | xargs -r sed -i -E 's|/__l5e/[^\"]*/([a-z0-9-]+)\.webp|/achadinhos-shopee/products/\1.svg|g'
+          python3 - "$OUT" <<'PY'
+          import glob, re, sys
+          out = sys.argv[1]
+          for path in glob.glob(out + '/**/*.js', recursive=True) + glob.glob(out + '/**/*.html', recursive=True):
+              s = open(path, encoding='utf-8', errors='ignore').read()
+              s2, n = re.subn(r'(["\'])/__l5e/[^"\']*/([a-z0-9-]+)\.webp\1', r'\1/achadinhos-shopee/products/\2.svg\1', s)
+              if n:
+                  open(path, 'w', encoding='utf-8').write(s2)
+                  print(path, n)
+          PY
           grep -rho '/achadinhos-shopee/products/[^"]*\.svg' "$OUT" | sort -u | head -15 || true
           echo "OUT=$OUT" >> $GITHUB_ENV
       - uses: actions/configure-pages@v5
