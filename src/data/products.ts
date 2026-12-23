@@ -120,4 +120,13 @@ export const produtos: readonly Produto[] = [
     foto: kitCuecaBoxer.url,
     link: "https://s.shopee.com.br/LpnXnnVgn",
   },
+  {
+    nome: "Tênis feminino casual Vizzano",
+    categoria: "Feminino",
+    preco: 113.4,
+    avaliacao: 5.0,
+    vendidos: 10000,
+    foto: conjuntoFitness.url,
+    link: "https://s.shopee.com.br/2VuI81HXEN",
+  },
 ];
