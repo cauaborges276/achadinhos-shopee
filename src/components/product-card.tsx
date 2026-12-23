@@ -1,4 +1,4 @@
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink, Flame, Star } from "lucide-react";
 
 import { formatarPreco, formatarVendidos } from "@/lib/catalog";
 import type { Produto } from "@/data/products";
@@ -28,58 +28,55 @@ export function ProductCard({ produto, prioritaria = false }: ProductCardProps) 
           fetchPriority={prioritaria ? "high" : "auto"}
           className="size-full object-cover transition duration-500 group-hover:scale-[1.035]"
         />
+        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-neutral-950 px-2.5 py-1 text-[0.7rem] font-extrabold uppercase tracking-wide text-white shadow-sm sm:left-3 sm:top-3">
+          <Flame aria-hidden="true" className="size-3.5 text-primary" />
+          Achadinho do dia
+        </span>
         {desconto > 0 ? (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-1 text-[0.7rem] font-extrabold text-primary-foreground shadow-sm sm:left-3 sm:top-3">
+          <span className="absolute right-2.5 top-2.5 rounded-full bg-primary px-2.5 py-1 text-[0.7rem] font-extrabold text-primary-foreground shadow-sm sm:right-3 sm:top-3">
             -{desconto}%
           </span>
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <p className="mb-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-primary sm:text-xs">
+      <div className="flex flex-1 flex-col gap-2 p-3.5 sm:gap-2.5 sm:p-5">
+        <span className="w-fit rounded-full bg-accent px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-accent-foreground">
           {produto.categoria}
-        </p>
-        <h2 className="min-h-10 text-sm font-bold leading-5 text-foreground sm:min-h-12 sm:text-base sm:leading-6">
-          {produto.nome}
-        </h2>
+        </span>
 
-        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <p className="text-lg font-extrabold tracking-tight text-primary sm:text-xl">
+        <h3 className="line-clamp-2 min-h-10 text-sm font-bold leading-snug text-foreground sm:min-h-12 sm:text-base">
+          {produto.nome}
+        </h3>
+
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1 font-bold text-foreground">
+            <Star aria-hidden="true" className="size-3.5 fill-star text-star" />
+            {produto.avaliacao.toFixed(1).replace(".", ",")}
+          </span>
+          <span aria-hidden="true">•</span>
+          <span>{formatarVendidos(produto.vendidos)} vendidos</span>
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1">
+          <span className="text-lg font-extrabold tracking-tight text-primary sm:text-2xl">
             {formatarPreco(produto.preco)}
-          </p>
+          </span>
           {produto.precoAntigo ? (
-            <p className="text-xs font-medium text-muted-foreground line-through sm:text-sm">
+            <span className="text-xs text-muted-foreground line-through sm:text-sm">
               {formatarPreco(produto.precoAntigo)}
-            </p>
+            </span>
           ) : null}
         </div>
-
-        <div
-          className="mt-2.5 flex items-center gap-1"
-          aria-label={`${produto.avaliacao} de 5 estrelas`}
-        >
-          <div className="flex items-center gap-0.5 text-star" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, indice) => (
-              <Star key={indice} className="size-3 fill-current sm:size-3.5" strokeWidth={1.8} />
-            ))}
-          </div>
-          <span className="ml-0.5 text-xs font-bold text-foreground">
-            {produto.avaliacao.toLocaleString("pt-BR", { minimumFractionDigits: 1 })}
-          </span>
-        </div>
-        <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">
-          {formatarVendidos(produto.vendidos)}
-        </p>
 
         <a
           href={produto.link}
           target="_blank"
           rel="noopener noreferrer sponsored"
           aria-label={`Ver ${produto.nome} na Shopee (abre em nova aba)`}
-          className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-2 py-2.5 text-center text-sm font-extrabold text-primary-foreground shadow-brand transition hover:bg-primary-strong focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] sm:min-h-12 sm:text-base"
+          className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-extrabold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.99]"
         >
-          <span>Ver na Shopee</span>
-          <ExternalLink aria-hidden="true" className="size-4 shrink-0" strokeWidth={2.3} />
+          Ver na Shopee
+          <ExternalLink aria-hidden="true" className="size-4" />
         </a>
       </div>
     </article>
