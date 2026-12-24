@@ -54,7 +54,7 @@ export function ProductCard({ produto, prioritaria = false }: ProductCardProps) 
             {produto.avaliacao.toFixed(1).replace(".", ",")}
           </span>
           <span aria-hidden="true">•</span>
-          <span>{formatarVendidos(produto.vendidos)} vendidos</span>
+          <span>{formatarVendidos(produto.vendidos)}</span>
         </div>
 
         <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1">
